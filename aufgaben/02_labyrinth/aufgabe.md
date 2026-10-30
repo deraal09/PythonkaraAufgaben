@@ -1,4 +1,4 @@
-# Aufgabe 1: Das Labyrinth
+# Aufgabe 2: Das Labyrinth
 
 **Schwierigkeit:** ⭐⭐☆☆☆ (Schleifen und Bedingungen)
 **Welt:** [`welt.world`](welt.world) (11 × 11 Felder)

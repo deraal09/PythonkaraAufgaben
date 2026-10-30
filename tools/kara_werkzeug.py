@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Werkzeug für die Kara-Aufgaben.
 
-    python3 tools/kara_werkzeug.py bauen  aufgaben/01_labyrinth
-    python3 tools/kara_werkzeug.py pruefen aufgaben/01_labyrinth
+    python3 tools/kara_werkzeug.py bauen  aufgaben/02_labyrinth
+    python3 tools/kara_werkzeug.py pruefen aufgaben/02_labyrinth
     python3 tools/kara_werkzeug.py alle
 
 bauen   erzeugt <ordner>/welt.world aus <ordner>/welt.txt
-pruefen führt <ordner>/loesung.py in einer simulierten Welt aus und prüft,
+pruefen führt jede <ordner>/loesung*.py in einer simulierten Welt aus und prüft,
         ob Kara am Ende vor dem Pilz steht
 
 Format von welt.txt (Zeile 1: Blickrichtung, danach die Karte, y=0 ist oben):
@@ -126,13 +126,23 @@ class SimKara:
 
 def pruefe(ordner):
     welt = lies_karte(ordner)
-    kara = SimKara(welt)
-    with open(os.path.join(ordner, "loesung.py"), encoding="utf-8") as f:
-        code = f.read()
-    exec(compile(code, "loesung.py", "exec"), {"kara": kara})
-    if not kara.mushroomFront():
-        raise KaraFehler(f"Kara steht bei ({kara.x},{kara.y}) nicht vor dem Pilz")
-    return kara
+    dateien = sorted(f for f in os.listdir(ordner) if f.startswith("loesung") and f.endswith(".py"))
+    if not dateien:
+        raise KaraFehler("keine loesung*.py gefunden")
+    aktionen = []
+    for name in dateien:
+        kara = SimKara(welt)
+        with open(os.path.join(ordner, name), encoding="utf-8") as f:
+            code = f.read()
+        try:
+            exec(compile(code, name, "exec"), {"kara": kara})
+            ok = kara.mushroomFront()
+        except KaraFehler as e:
+            raise KaraFehler(f"{name}: {e}")
+        if not ok:
+            raise KaraFehler(f"{name}: Kara steht bei ({kara.x},{kara.y}) nicht vor dem Pilz")
+        aktionen.append(f"{name}: {kara.n}")
+    return ", ".join(aktionen)
 
 
 def aufgaben_ordner():
@@ -153,8 +163,7 @@ def main(argv):
                 schreibe_world(lies_karte(o), os.path.join(o, "welt.world"))
                 print(f"gebaut:  {o}/welt.world")
             if argv[1] in ("pruefen", "alle"):
-                k = pruefe(o)
-                print(f"ok:      {o} ({k.n} Kara-Aktionen)")
+                print(f"ok:      {o} ({pruefe(o)} Kara-Aktionen)")
         except (KaraFehler, ValueError, OSError) as e:
             fehler += 1
             print(f"FEHLER:  {o}: {e}")

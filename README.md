@@ -7,7 +7,8 @@ in unterschiedlichen Schwierigkeitsstufen.
 
 | Nr. | Aufgabe                                   | Stufe | Thema                          |
 | --- | ----------------------------------------- | ----- | ------------------------------ |
-| 1   | [Das Labyrinth](aufgaben/01_labyrinth/aufgabe.md) | ⭐⭐  | `while`, `if/elif/else`, Sensoren |
+| 1   | [Der Gang](aufgaben/01_gang/aufgabe.md)           | ⭐    | `for`, `while`, `if`, Sensoren    |
+| 2   | [Das Labyrinth](aufgaben/02_labyrinth/aufgabe.md) | ⭐⭐  | `while`, `if/elif/else`, Sensoren |
 
 ## Aufbau einer Aufgabe
 
@@ -16,7 +17,7 @@ aufgaben/NN_name/
 ├── aufgabe.md    Beschreibung für die Lernenden (Markdown)
 ├── welt.world    Kara-Welt – wird in Kara geöffnet
 ├── welt.txt      lesbare Quelle der Welt (ASCII), aus ihr wird welt.world erzeugt
-└── loesung.py    Musterlösung (nicht an die Lernenden weitergeben)
+└── loesung*.py   Musterlösung(en), z. B. loesung_a.py für Teil A (nicht an die Lernenden weitergeben)
 ```
 
 Die Skripte greifen auf das globale Objekt `kara` zu (`kara.move()`, `kara.treeFront()`, …).
@@ -26,7 +27,7 @@ Die Skripte greifen auf das globale Objekt `kara` zu (`kara.move()`, `kara.treeF
 `welt.world` wird **nicht von Hand** geschrieben, sondern aus `welt.txt` erzeugt:
 
 ```bash
-python3 tools/kara_werkzeug.py bauen aufgaben/01_labyrinth
+python3 tools/kara_werkzeug.py bauen aufgaben/02_labyrinth
 ```
 
 Zeichen in `welt.txt` (Zeile 1 legt die Blickrichtung fest: `richtung: nord|west|sued|ost`):
@@ -42,12 +43,12 @@ Zeichen in `welt.txt` (Zeile 1 legt die Blickrichtung fest: `richtung: nord|west
 
 ## Lösungen prüfen
 
-Der Simulator führt `loesung.py` in einer nachgebauten Kara-Welt aus. Er meldet, wenn
+Der Simulator führt jede `loesung*.py` in einer nachgebauten Kara-Welt aus. Er meldet, wenn
 Kara gegen einen Baum läuft, in einer Endlosschleife hängt oder am Ende nicht vor dem
 Pilz steht:
 
 ```bash
-python3 tools/kara_werkzeug.py pruefen aufgaben/01_labyrinth
+python3 tools/kara_werkzeug.py pruefen aufgaben/02_labyrinth
 python3 tools/kara_werkzeug.py alle        # alle Aufgaben bauen und prüfen
 ```
 
