@@ -7,7 +7,8 @@
 
 bauen   erzeugt <ordner>/welt.world aus <ordner>/welt.txt
 pruefen führt jede <ordner>/loesung*.py in einer simulierten Welt aus und prüft,
-        ob Kara am Ende vor dem Pilz steht
+        ob Kara am Ende vor dem Pilz steht; <ordner>/falsch*.py müssen dagegen
+        scheitern (zeigt, dass eine naheliegende Strategie hier nicht reicht)
 
 Format von welt.txt (Zeile 1: Blickrichtung, danach die Karte, y=0 ist oben):
 
@@ -127,6 +128,7 @@ class SimKara:
 def pruefe(ordner):
     welt = lies_karte(ordner)
     dateien = sorted(f for f in os.listdir(ordner) if f.startswith("loesung") and f.endswith(".py"))
+    falsche = sorted(f for f in os.listdir(ordner) if f.startswith("falsch") and f.endswith(".py"))
     if not dateien:
         raise KaraFehler("keine loesung*.py gefunden")
     aktionen = []
@@ -141,7 +143,20 @@ def pruefe(ordner):
             raise KaraFehler(f"{name}: {e}")
         if not ok:
             raise KaraFehler(f"{name}: Kara steht bei ({kara.x},{kara.y}) nicht vor dem Pilz")
-        aktionen.append(f"{name}: {kara.n}")
+        aktionen.append(f"{name}: {kara.n} Aktionen")
+    for name in falsche:
+        # Falsche Strategien dürfen die Aufgabe nicht lösen (Absturz oder Endlosschleife zählt als gescheitert).
+        kara = SimKara(welt)
+        with open(os.path.join(ordner, name), encoding="utf-8") as f:
+            code = f.read()
+        try:
+            exec(compile(code, name, "exec"), {"kara": kara})
+            gelöst = kara.mushroomFront()
+        except KaraFehler:
+            gelöst = False
+        if gelöst:
+            raise KaraFehler(f"{name} löst die Aufgabe, obwohl sie scheitern soll")
+        aktionen.append(f"{name}: scheitert wie erwartet")
     return ", ".join(aktionen)
 
 
@@ -163,7 +178,7 @@ def main(argv):
                 schreibe_world(lies_karte(o), os.path.join(o, "welt.world"))
                 print(f"gebaut:  {o}/welt.world")
             if argv[1] in ("pruefen", "alle"):
-                print(f"ok:      {o} ({pruefe(o)} Kara-Aktionen)")
+                print(f"ok:      {o} ({pruefe(o)})")
         except (KaraFehler, ValueError, OSError) as e:
             fehler += 1
             print(f"FEHLER:  {o}: {e}")
