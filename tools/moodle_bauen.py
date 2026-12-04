@@ -69,6 +69,8 @@ def bauen(ordner):
     html = re.sub(r'src="([^"]+\.(?:png|jpg|jpeg|gif))"', einbetten, html)
     if fehler:
         raise ValueError("; ".join(fehler))
+    if 'href="#"' in html:
+        print(f"WARNUNG: {ordner}: Platzhalter-Link href=\"#\" ist noch nicht ersetzt")
     ziel = os.path.join(ordner, "aufgabe_moodle.html")
     with open(ziel, "w", encoding="utf-8", newline="\n") as f:
         f.write(html)

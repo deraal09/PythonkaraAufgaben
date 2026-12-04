@@ -10,12 +10,13 @@ in unterschiedlichen Schwierigkeitsstufen.
 | 1   | [Der Gang](aufgaben/01_gang/aufgabe.md)           | ⭐    | `for`, `while`, `if`, Sensoren    |
 | 2   | [Das Labyrinth](aufgaben/02_labyrinth/aufgabe.md) | ⭐⭐  | `while`, `if/elif/else`, Sensoren |
 | 3   | [Das Labyrinth mit Inseln](aufgaben/03_inseln/aufgabe.md) | ⭐⭐⭐⭐ | Funktionen, Rekursion, Markierungen |
+| 4   | [Das Tunnel-Labyrinth](aufgaben/04_tunnel/aufgabe.html) | ⭐⭐⭐⭐⭐ (Expertenaufgabe) | Rekursion, Karte im Programm, Breitensuche, Torus |
 
 ## Aufbau einer Aufgabe
 
 ```
 aufgaben/NN_name/
-├── aufgabe.md    Beschreibung für die Lernenden (Markdown)
+├── aufgabe.md    Beschreibung für die Lernenden (Markdown; nur Aufgaben 1–3, ab 4 nur HTML)
 ├── aufgabe.html  dieselbe Aufgabe als HTML für Moodle (Quelle, Bild als welt.png verlinkt)
 ├── aufgabe_moodle.html  GENERIERT: wie aufgabe.html, Bild als Base64 eingebettet
 ├── welt.png      GENERIERT: nachgezeichnetes Bild der Welt für die Aufgabenbeschreibung
@@ -78,3 +79,19 @@ bettet die Bilder als Base64 ein und prüft, dass die Tags sauber verschachtelt 
 Bild einen alt-Text hat und nichts Verbotenes vorkommt. Die Datei `aufgabe_moodle.html` wird
 im Moodle-Editor in der HTML-Ansicht (`<>`) eingefügt. Wird das Bild dabei nicht
 übernommen, `welt.png` über den Bild-Button hochladen und `src` entsprechend ersetzen.
+
+## Aufgabe 4 (Tunnel-Labyrinth): Besonderheiten
+
+- Die Welt (21 × 21) nutzt, dass die Kara-Welt ein **Torus** ist: Freie Randfelder sind
+  „Tunnel“ zur gegenüberliegenden Seite. Der Simulator rechnet so. **Bitte einmal in Kara
+  gegenprüfen**, dass Kara durch eine Randlücke wirklich auf der anderen Seite herauskommt,
+  bevor die Aufgabe verteilt wird.
+- Die Welt wurde per Zufallssuche gefunden:
+  lange Sackgassen (34 und 20 Felder), beide Handregeln und die Gang-Regel scheitern
+  (`falsch_*.py`), Tiefensuche (`loesung.py`, 2510 Aktionen) findet den Pilz.
+- Stufe 2 (`loesung_kuerzester_weg.py`): erst alles erkunden und eine Karte bauen, dann auf
+  dem kürzesten Weg zum Pilz. Der kürzeste Weg ist **46** Schritte lang, der Weg, den die
+  Tiefensuche beim ersten Fund zurückgelegt hat, **147**. Beides wurde unabhängig per
+  Breitensuche nachgerechnet.
+- Der Download-Link in `aufgabe.html` ist noch ein Platzhalter (`href="#"`); `moodle_bauen.py`
+  warnt, solange er drinsteht.

@@ -1,0 +1,182 @@
+<div style="max-width: 980px; margin: 0 auto; font-family: Arial, sans-serif; line-height: 1.6; color: #243247;">
+
+  <div style="background: #17365d; color: #ffffff; padding: 24px; border-radius: 12px; margin-bottom: 20px;">
+    <p style="margin: 0 0 6px; font-size: 14px;">PYTHON · KARA · REKURSION · KARTE BAUEN · KÜRZESTER WEG · EXPERTENAUFGABE</p>
+    <h3 style="margin: 0 0 12px; color: #ffffff;">Das Tunnel-Labyrinth: Der Pilz ist nah, der Weg ist weit</h3>
+    <p style="margin: 0;">Eine große Welt mit Tunneln durch den Rand, langen Sackgassen und Schleifen. Der Pilz liegt nur vier Felder vom Eingang entfernt, aber durch einen Baum getrennt. Zuerst finden Sie ihn irgendwie. Dann beweisen Sie, dass es auch kurz geht.</p>
+  </div>
+
+  <div style="background: #eef5fc; border-left: 5px solid #2874a6; padding: 16px; margin-bottom: 20px;">
+    <h4 style="margin-top: 0;">Das lernen Sie</h4>
+    <ul>
+      <li>Verstehen, warum einfache Strategien (Hand an der Wand, „geradeaus und abbiegen“) in großen Welten scheitern.</li>
+      <li>Die Welt als <strong>Torus</strong> verstehen: Wer am Rand hinausläuft, erscheint auf der gegenüberliegenden Seite (Tunnel).</li>
+      <li>Eine rekursive Tiefensuche mit Markierungen auf eine große Welt übertragen.</li>
+      <li>Beim Erkunden eine <strong>Karte im Programm</strong> aufbauen (Koordinaten, Nachbarfelder in einem Dictionary).</li>
+      <li>Auf dieser Karte mit einer <strong>Breitensuche</strong> den kürzesten Weg berechnen und ablaufen.</li>
+    </ul>
+  </div>
+
+  <h3>1. Ihr Auftrag</h3>
+  <p>Kara steht am <strong>Eingang</strong> (oben links) auf einem <strong>Kleeblatt</strong>. Irgendwo in der Welt steht ein <strong>Pilz</strong>. Die orangefarbenen Felder am Rand sind <strong>Tunnel</strong>: Läuft Kara dort hinaus, erscheint sie auf der gegenüberliegenden Seite der Welt.</p>
+
+  <div style="text-align: center; margin: 18px 0;">
+    <img src="welt.png" alt="Das Tunnel-Labyrinth, 21 mal 21 Felder: Kara steht oben links auf einem Kleeblatt, der Pilz oben in der Nähe, getrennt durch einen Baum. Orange Felder am Rand sind Tunnel." style="max-width: 100%; height: auto; border: 1px solid #ccd5df; border-radius: 8px;">
+    <p style="margin: 6px 0 0; font-size: 14px; color: #5a6b80;">Abbildung 1: Die Welt (21 × 21 Felder). Orange = Tunnel am Rand, Eingang = Kleeblatt, Ausgang = Pilz.</p>
+  </div>
+
+  <div style="background: #eef5fc; border-left: 5px solid #2874a6; padding: 16px; margin: 18px 0;">
+    <strong>Material: Kara-Welt herunterladen</strong>
+    <p style="margin: 8px 0 14px;">Laden Sie die Welt herunter und öffnen Sie sie in Kara. Ohne diese Datei können Sie Ihr Programm nicht testen.</p>
+    <a href="#" style="display: inline-block; background: #17365d; color: #ffffff; padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: bold;">Kara-Welt „Das Tunnel-Labyrinth“ herunterladen (.world)</a>
+  </div>
+
+  <h4>Stufe 1 · Den Pilz finden</h4>
+  <p>Schreiben Sie ein Programm, das Kara <strong>bis direkt vor den Pilz</strong> führt. Es ist fertig, wenn <code>kara.mushroomFront()</code> den Wert <code>True</code> liefert.</p>
+
+  <h4>Stufe 2 · Der kürzeste Weg</h4>
+  <p>Die Tiefensuche findet irgendeinen Weg zum Pilz, und der ist oft ein riesiger Umweg. Erweitern Sie Ihr Programm so, dass Kara <strong>zuerst die ganze Welt erkundet</strong>, sich dabei den Pilz und eine <strong>Karte</strong> merkt und danach <strong>auf dem kürzesten Weg</strong> vom Eingang zum Pilz läuft.</p>
+
+  <div style="background: #fff7e6; border-left: 5px solid #d99a15; padding: 16px; margin: 18px 0;">
+    <strong>Vereinbarte Regeln</strong>
+    <ul>
+      <li>Ihr Programm darf die Karte nicht „auswendig“ kennen. Kara darf nur die Sensoren benutzen (<code>treeFront()</code>, <code>mushroomFront()</code>, <code>onLeaf()</code>) und sich selbst etwas merken, was sie auf dem Weg erfahren hat.</li>
+      <li>Die <strong>Weltgröße (21 × 21)</strong> darf Ihr Programm kennen. Sie brauchen sie für die Tunnel.</li>
+      <li>Kara darf nicht gegen einen Baum laufen und den Pilz nicht verschieben.</li>
+      <li>Ihr Programm soll in jeder Welt dieser Art funktionieren, solange der Pilz erreichbar ist.</li>
+    </ul>
+  </div>
+
+  <h3>2. Benötigte Befehle</h3>
+  <div style="overflow-x: auto;">
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0;">
+      <thead>
+        <tr style="background: #e7edf5;">
+          <th scope="col" style="border: 1px solid #ccd5df; padding: 9px; text-align: left;">Befehl</th>
+          <th scope="col" style="border: 1px solid #ccd5df; padding: 9px; text-align: left;">Bedeutung</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="border: 1px solid #ccd5df; padding: 8px;"><code>kara.move()</code></td><td style="border: 1px solid #ccd5df; padding: 8px;">ein Feld vorwärts (am Rand: durch den Tunnel)</td></tr>
+        <tr><td style="border: 1px solid #ccd5df; padding: 8px;"><code>kara.turnLeft()</code> / <code>kara.turnRight()</code></td><td style="border: 1px solid #ccd5df; padding: 8px;">90° nach links bzw. rechts drehen</td></tr>
+        <tr><td style="border: 1px solid #ccd5df; padding: 8px;"><code>kara.treeFront()</code></td><td style="border: 1px solid #ccd5df; padding: 8px;"><code>True</code>, wenn direkt vor Kara ein Baum steht</td></tr>
+        <tr><td style="border: 1px solid #ccd5df; padding: 8px;"><code>kara.mushroomFront()</code></td><td style="border: 1px solid #ccd5df; padding: 8px;"><code>True</code>, wenn direkt vor Kara ein Pilz steht</td></tr>
+        <tr><td style="border: 1px solid #ccd5df; padding: 8px;"><code>kara.onLeaf()</code></td><td style="border: 1px solid #ccd5df; padding: 8px;"><code>True</code>, wenn Kara auf einem Kleeblatt steht</td></tr>
+        <tr><td style="border: 1px solid #ccd5df; padding: 8px;"><code>kara.putLeaf()</code> / <code>kara.removeLeaf()</code></td><td style="border: 1px solid #ccd5df; padding: 8px;">Kleeblatt auf dem aktuellen Feld ablegen bzw. aufheben</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>3. Fachwissen</h3>
+
+  <h4>Die Welt ist ein Torus</h4>
+  <p>Kara kann über den Rand der Welt hinauslaufen. Sie erscheint dann auf der gegenüberliegenden Seite. Ein <strong>Tunnel</strong> ist also nichts weiter als eine Lücke im Rand: Läuft Kara oben hinaus, kommt sie unten wieder herein. Für Ihr Programm bedeutet das: Koordinaten rechnen Sie <strong>modulo 21</strong>. Aus x = 20 wird beim nächsten Schritt nach rechts wieder x = 0.</p>
+
+  <h4>Warum die einfachen Strategien hier scheitern</h4>
+  <p>Die Hand an der Wand führt nur an zusammenhängenden Wänden entlang. Die Tunnel zerschneiden die Außenwand, die Schleifen und Inseln machen es noch schlimmer. Und die Regel „geradeaus laufen, an Bäumen abbiegen“ ignoriert jede Abzweigung. Probieren Sie das aus (Abschnitt 5, Punkt 1).</p>
+
+  <h4>Erkunden mit Markierungen</h4>
+  <p>Die rekursive Tiefensuche aus der Aufgabe „Labyrinth mit Inseln“ funktioniert auch hier: Ein Feld mit Kleeblatt gilt als besucht, in Sackgassen geht Kara zurück und probiert die nächste Richtung. Tunnel brauchen keine Sonderbehandlung.</p>
+
+  <h4>Eine Karte im Programm</h4>
+  <p>Kara kann Zahlen und Listen in Python-Variablen speichern. Wenn sie ihre Position mitzählt, kann sie sich für jedes besuchte Feld merken, zu welchen Nachbarfeldern sie von dort aus gelaufen ist. Das ist ein <strong>Graph</strong>: Felder sind die Knoten, begehbare Übergänge die Kanten.</p>
+  <ul>
+    <li>Der Eingang ist <code>(0, 0)</code>. Die Blickrichtung am Start nennen Sie „Richtung 0“. Die Karte ist <strong>relativ zum Start</strong>, Sie müssen keine echten Koordinaten kennen.</li>
+    <li>Pro <code>move()</code> ändern sich Ihre Koordinaten je nach Blickrichtung um (+1, 0), (0, −1), (−1, 0) oder (0, +1), jeweils modulo 21.</li>
+    <li>Jede Drehung ändert die Blickrichtung um eine Stufe. Mitzählen nicht vergessen!</li>
+  </ul>
+
+  <h4>Breitensuche</h4>
+  <p>Eine <strong>Breitensuche</strong> findet in einem Graphen den Weg mit den wenigsten Schritten: Man startet am Ziel- oder Startfeld und besucht zuerst alle Felder mit Abstand 1, dann alle mit Abstand 2 und so weiter. Pro Feld merkt man sich, von welchem Feld man gekommen ist. Am Ende läuft man diese Vorgänger-Kette entlang.</p>
+
+  <h3>4. Hilfen bei Bedarf</h3>
+  <p>Versuchen Sie es zuerst allein. Die Hilfen bauen aufeinander auf.</p>
+
+  <div style="background: #eff8f1; border-left: 6px solid #38834b; padding: 18px; margin: 18px 0;">
+    <h4 style="margin-top: 0;">Hilfe A: Stufe 1 · Tiefensuche</h4>
+    <p>Übernehmen Sie Ihre Lösung aus der Aufgabe „Labyrinth mit Inseln“. Läuft sie auch hier? Wenn ja, ist Stufe 1 schon fertig. Wenn nicht: Wo hängt sie? Schauen Sie langsam zu, besonders an den Tunneln.</p>
+  </div>
+
+  <div style="background: #eef5fc; border-left: 6px solid #2874a6; padding: 18px; margin: 18px 0;">
+    <h4 style="margin-top: 0;">Hilfe B: Stufe 2 · Gerüst</h4>
+    <pre style="background: #ffffff; padding: 12px; overflow-x: auto;"><code>BREITE = 21
+RICHTUNG = [(1, 0), (0, -1), (-1, 0), (0, 1)]   # Ost, Nord, West, Süd
+
+x = 0
+y = 0
+blick = 0
+nachbarn = {}          # Feld -&gt; Liste der Felder, zwischen denen Kara gelaufen ist
+pilz_davor = None      # Feld, von dem aus der Pilz direkt vor Kara steht
+pilz_blick = 0
+
+def drehe_links():
+    # kara.turnLeft() UND blick mitzählen
+    ...
+
+def vorwaerts():
+    # kara.move(), x und y modulo BREITE ändern,
+    # Verbindung altes Feld &lt;-&gt; neues Feld in nachbarn eintragen
+    ...
+
+def erkunde():
+    # wie die Tiefensuche, aber:
+    # - steht der Pilz vor Kara, nur MERKEN (pilz_davor, pilz_blick), nicht hinein-
+    #   laufen und nicht abbrechen!
+    # - benutzen Sie drehe_links() und vorwaerts() statt der Kara-Befehle
+    ...
+
+def kuerzester_weg(start, ziel):
+    # Breitensuche über nachbarn; Rückgabe: Liste der Felder von start bis ziel
+    ...
+
+erkunde()
+# Weg berechnen und ablaufen, am Ende zum Pilz hindrehen</code></pre>
+  </div>
+
+  <div style="background: #fff7e6; border-left: 6px solid #d99a15; padding: 18px; margin: 18px 0;">
+    <h4 style="margin-top: 0;">Hilfe C: Stolperfallen</h4>
+    <ul>
+      <li><code>treeFront()</code> ist auch dann <code>False</code>, wenn ein <strong>Pilz</strong> vor Kara steht. Ein <code>move()</code> würde den Pilz schieben. Fragen Sie <code>mushroomFront()</code> zuerst ab.</li>
+      <li>Der Eingang hat schon ein Kleeblatt. Prüfen Sie mit <code>onLeaf()</code>, bevor Sie <code>putLeaf()</code> aufrufen.</li>
+      <li>Nach dem Zurückgehen muss Kara wieder in dieselbe Richtung schauen wie vorher, in der Welt <strong>und</strong> in Ihrer Variablen <code>blick</code>.</li>
+      <li>Ein Schritt über einen Tunnel ändert die Koordinate um 20 statt um 1. Rechnen Sie den Unterschied zweier Nachbarfelder <strong>modulo 21</strong>, sonst erkennen Sie die Richtung nicht.</li>
+      <li>Wenn Kara die Welt <strong>komplett</strong> erkundet hat, steht sie wieder am Eingang. Für Stufe 2 ist das so gewollt.</li>
+    </ul>
+  </div>
+
+  <h3>5. Testen statt raten</h3>
+  <ol>
+    <li><strong>Strategien prüfen:</strong> Lassen Sie die Rechte-Hand-Regel, die Linke-Hand-Regel und die „geradeaus und abbiegen“-Regel aus dem Gang in dieser Welt laufen. Was passiert jeweils, und warum? Zeichnen Sie ein, wo Kara hängen bleibt.</li>
+    <li><strong>Stufe 1:</strong> Kara bleibt vor dem Pilz stehen. Sie läuft nirgends gegen einen Baum und verschiebt den Pilz nicht.</li>
+    <li><strong>Stufe 2:</strong> Der letzte Durchgang (vom Eingang zum Pilz) soll genau <strong>46 Schritte</strong> lang sein. Zählen Sie die Schritte mit einer Variablen mit. Ist der Weg länger, hat Kara nicht alles erkundet oder die Breitensuche ist fehlerhaft. Ist er kürzer, läuft Kara durch Bäume.</li>
+    <li><strong>Vergleich:</strong> Wie lang ist der Weg, den die einfache Tiefensuche (Stufe 1) beim ersten Fund zurückgelegt hat? Vergleichen Sie mit 46.</li>
+  </ol>
+
+  <h3>6. Zusatzaufgaben</h3>
+  <ul>
+    <li><strong>Eigene Welt:</strong> Bauen Sie in Kara selbst eine Welt mit Tunneln, in der Ihr Programm funktioniert. Und eine, in der der Pilz nicht erreichbar ist. Was macht Ihr Programm dann?</li>
+    <li><strong>Aufwand:</strong> Wie viele Kara-Aktionen braucht Ihre Lösung insgesamt? Wo könnten Sie sparen, ohne dass der kürzeste Weg verloren geht?</li>
+  </ul>
+
+  <h3>7. Das geben Sie ab</h3>
+  <ul>
+    <li>Ihr kommentiertes Python-Programm mit Angabe, bis zu welcher Stufe es funktioniert.</li>
+    <li>Die Ergebnisse aus Abschnitt 5, Punkt 1 (welche Strategie scheitert wie) mit einer kurzen Begründung.</li>
+    <li>Die Länge des letzten Durchgangs (Stufe 2) und den Vergleich mit dem Weg der einfachen Tiefensuche.</li>
+    <li>Eine kurze Erklärung: Wie funktionieren Ihr „Tunnel-Umbruch“ und Ihre Breitensuche?</li>
+  </ul>
+
+  <div style="background: #eef5fc; border-left: 5px solid #2874a6; padding: 16px; margin-top: 20px;">
+    <h4 style="margin-top: 0;">Selbstcheck vor der Abgabe</h4>
+    <ul>
+      <li>Kara läuft nirgends gegen einen Baum und verschiebt den Pilz nicht.</li>
+      <li>Besuchte Felder sind markiert, das Eingangsfeld ist mit <code>onLeaf()</code> abgesichert.</li>
+      <li>Meine Koordinaten und mein <code>blick</code> stimmen nach jeder Drehung und jedem Schritt, auch nach dem Zurückgehen.</li>
+      <li>Der Tunnel-Umbruch ist modulo 21 gerechnet.</li>
+      <li>Mein Programm merkt sich den Pilz, läuft aber nicht hinein.</li>
+      <li>Der letzte Durchgang hat die kürzestmögliche Länge.</li>
+      <li>Ich kann meinen Code und die Breitensuche erklären.</li>
+    </ul>
+  </div>
+
+</div>

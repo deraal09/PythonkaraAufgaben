@@ -26,6 +26,7 @@ KRONE = (46, 125, 50)
 KRONE_HELL = (102, 187, 106)
 STAMM = (109, 76, 65)
 KLEE = (67, 160, 71)
+TUNNEL = (255, 224, 178)
 PILZ_HUT = (211, 47, 47)
 PILZ_STIEL = (250, 245, 230)
 KARA_KOERPER = (229, 57, 53)
@@ -106,6 +107,12 @@ def zeichne(welt, ziel):
         d.line([ox + i * c, oy, ox + i * c, oy + n_y * c], fill=GITTER, width=SS)
     for j in range(n_y + 1):
         d.line([ox, oy + j * c, ox + n_x * c, oy + j * c], fill=GITTER, width=SS)
+    # Tunnel: freie Randfelder (die Welt ist ein Torus, man kommt gegenüber wieder heraus)
+    tunnel = [(x, y) for x in range(n_x) for y in range(n_y)
+              if (x in (0, n_x - 1) or y in (0, n_y - 1))
+              and (x, y) not in welt["baeume"]]
+    for (x, y) in tunnel:
+        d.rectangle([ox + x * c + SS, oy + y * c + SS, ox + (x + 1) * c - SS, oy + (y + 1) * c - SS], fill=TUNNEL)
     for (x, y) in welt["baeume"]:
         baum(d, ox + x * c, oy + y * c, c)
     for (x, y) in welt["blaetter"]:
@@ -127,7 +134,10 @@ def zeichne(welt, ziel):
     for name, zeichner in (("Kara", lambda dd, xx, yy: kara(dd, xx, yy, cl, welt["richtung"])),
                            ("Baum", lambda dd, xx, yy: baum(dd, xx, yy, cl)),
                            ("Kleeblatt", lambda dd, xx, yy: kleeblatt(dd, xx, yy, cl)),
-                           ("Pilz", lambda dd, xx, yy: pilz(dd, xx, yy, cl))):
+                           ("Pilz", lambda dd, xx, yy: pilz(dd, xx, yy, cl)),
+                           ("Tunnel", lambda dd, xx, yy: dd.rectangle([xx + 4 * SS, yy + 4 * SS, xx + cl - 4 * SS, yy + cl - 4 * SS], fill=TUNNEL, outline=GITTER))):
+        if name == "Tunnel" and not tunnel:
+            continue
         if name == "Pilz" and not welt["pilze"]:
             continue
         zeichner(d, sx, ly)
