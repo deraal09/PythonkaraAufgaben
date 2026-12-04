@@ -1,0 +1,138 @@
+<div style="max-width: 980px; margin: 0 auto; font-family: Arial, sans-serif; line-height: 1.6; color: #243247;">
+
+  <div style="background: #17365d; color: #ffffff; padding: 24px; border-radius: 12px; margin-bottom: 20px;">
+    <p style="margin: 0 0 6px; font-size: 14px;">PYTHON · KARA · SCHLEIFEN · BEDINGUNGEN · STRUKTUREN ERKENNEN</p>
+    <h3 style="margin: 0 0 12px; color: #ffffff;">Der Pilz im Zentrum: Durch sechs Ringe zum Ziel</h3>
+    <p style="margin: 0;">Sechs Baumringe schützen den Pilz in der Mitte. Jeder Ring hat zwei Lücken, jedes Mal an anderer Stelle. Kein Weg ist gerade, aber der Aufbau folgt einer Regel. Wer sie erkennt, braucht nur wenige Zeilen Code.</p>
+  </div>
+
+  <div style="background: #eef5fc; border-left: 5px solid #2874a6; padding: 16px; margin-bottom: 20px;">
+    <h4 style="margin-top: 0;">Das lernen Sie</h4>
+    <ul>
+      <li>Eine wiederkehrende Struktur erkennen und mit <strong>einer</strong> Schleife und wenigen Regeln beschreiben.</li>
+      <li>Besondere Stellen (Ecke, Lücke) mit Sensoren sicher voneinander unterscheiden.</li>
+      <li>Die Reihenfolge von Abfragen begründen und typische Denkfehler finden.</li>
+      <li>Erklären, warum die Hand an der Wand hier scheitert.</li>
+    </ul>
+  </div>
+
+  <h3>1. Ihr Auftrag</h3>
+  <p>Kara startet im äußersten Gang auf einem <strong>Kleeblatt</strong>. In der Mitte der Welt steht der <strong>Pilz</strong>. Um ihn herum liegen <strong>sechs Ringe</strong> aus Bäumen. Zwischen zwei Ringen verläuft jeweils ein Gang. Jeder Ring hat <strong>genau zwei Lücken</strong>, und die Lücken liegen bei jedem Ring an anderen Stellen. Kara muss durch alle sechs Ringe bis <strong>direkt vor den Pilz</strong>.</p>
+
+  <div style="text-align: center; margin: 18px 0;">
+    <img src="welt.png" alt="Sechs quadratische Baumringe um den Pilz in der Mitte der Welt. Jeder Ring hat zwei Lücken an unterschiedlichen Stellen. Kara steht oben links im äußeren Gang auf einem Kleeblatt." style="max-width: 100%; height: auto; border: 1px solid #ccd5df; border-radius: 8px;">
+    <p style="margin: 6px 0 0; font-size: 14px; color: #5a6b80;">Abbildung 1: Die Welt (27 × 27 Felder). Start = Kleeblatt, Ziel = Pilz in der Mitte.</p>
+  </div>
+
+  <div style="background: #eef5fc; border-left: 5px solid #2874a6; padding: 16px; margin: 18px 0;">
+    <strong>Material: Kara-Welt herunterladen</strong>
+    <p style="margin: 8px 0 14px;">Laden Sie die Welt herunter und öffnen Sie sie in Kara. Ohne diese Datei können Sie Ihr Programm nicht testen.</p>
+    <a href="#" style="display: inline-block; background: #17365d; color: #ffffff; padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: bold;">Kara-Welt „Der Pilz im Zentrum“ herunterladen (.world)</a>
+  </div>
+
+  <p>Das Programm ist fertig, wenn <code>kara.mushroomFront()</code> den Wert <code>True</code> liefert.</p>
+
+  <div style="background: #fff7e6; border-left: 5px solid #d99a15; padding: 16px; margin: 18px 0;">
+    <strong>Vereinbarte Regeln</strong>
+    <ul>
+      <li>Ihr Programm darf die Karte nicht „auswendig“ kennen. Festes Abzählen von Schritten gilt nicht. Erlaubt sind nur die Sensoren <code>treeFront()</code>, <code>treeLeft()</code>, <code>treeRight()</code> und <code>mushroomFront()</code>.</li>
+      <li>Kara darf nicht gegen einen Baum laufen und den Pilz nicht verschieben.</li>
+      <li>Ihr Programm soll in <strong>jeder Welt dieser Art</strong> funktionieren: sechs Ringe um den Pilz, jeder Ring mit zwei Lücken an anderen Stellen. Die Lücken <strong>zweier benachbarter Ringe liegen nie genau hintereinander</strong>, es gibt also keinen geraden Durchgang. Außerdem liegt keine Lücke in einer Ringecke oder direkt daneben: Zwischen Lücke und Ecke steht immer mindestens ein Baum.</li>
+      <li>Kara schaut am Start nach rechts, in den äußersten Gang hinein.</li>
+    </ul>
+  </div>
+
+  <h3>2. Benötigte Befehle</h3>
+  <div style="overflow-x: auto;">
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0;">
+      <thead>
+        <tr style="background: #e7edf5;">
+          <th scope="col" style="border: 1px solid #ccd5df; padding: 9px; text-align: left;">Befehl</th>
+          <th scope="col" style="border: 1px solid #ccd5df; padding: 9px; text-align: left;">Bedeutung</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="border: 1px solid #ccd5df; padding: 8px;"><code>kara.move()</code></td><td style="border: 1px solid #ccd5df; padding: 8px;">ein Feld vorwärts</td></tr>
+        <tr><td style="border: 1px solid #ccd5df; padding: 8px;"><code>kara.turnLeft()</code> / <code>kara.turnRight()</code></td><td style="border: 1px solid #ccd5df; padding: 8px;">90° nach links bzw. rechts drehen</td></tr>
+        <tr><td style="border: 1px solid #ccd5df; padding: 8px;"><code>kara.treeFront()</code></td><td style="border: 1px solid #ccd5df; padding: 8px;"><code>True</code>, wenn direkt vor Kara ein Baum steht</td></tr>
+        <tr><td style="border: 1px solid #ccd5df; padding: 8px;"><code>kara.treeLeft()</code> / <code>kara.treeRight()</code></td><td style="border: 1px solid #ccd5df; padding: 8px;"><code>True</code>, wenn links bzw. rechts von Kara ein Baum steht</td></tr>
+        <tr><td style="border: 1px solid #ccd5df; padding: 8px;"><code>kara.mushroomFront()</code></td><td style="border: 1px solid #ccd5df; padding: 8px;"><code>True</code>, wenn direkt vor Kara ein Pilz steht</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>3. Fachwissen: Warum die Hand an der Wand hier scheitert</h3>
+  <p>Jeder Ring ist eine <strong>Insel</strong>: Er hängt mit keinem anderen Ring und nicht mit dem Weltrand zusammen. Die Rechte-Hand-Regel (und ebenso die Linke-Hand-Regel) führt immer nur an <em>einer</em> zusammenhängenden Wand entlang. Kara läuft deshalb im äußersten Gang im Kreis und kommt nie zum Pilz. Auch die Regel „geradeaus laufen, an Bäumen abbiegen“ aus dem Gang hilft nicht: Sie läuft nur im Kreis.</p>
+  <p>Hier hilft etwas anderes: Die Welt ist <strong>regelmäßig aufgebaut</strong>. Die Gänge sind geschlossene Rundwege, und der Pilz liegt immer in der Mitte, also immer auf derselben Seite, wenn Kara in einer festen Richtung um ihn herumläuft.</p>
+
+  <h3>4. Hilfen bei Bedarf</h3>
+  <p>Versuchen Sie es zuerst allein. Die Hilfen bauen aufeinander auf.</p>
+
+  <div style="background: #eff8f1; border-left: 6px solid #38834b; padding: 18px; margin: 18px 0;">
+    <h4 style="margin-top: 0;">Hilfe A: Die Grundidee</h4>
+    <p>Kara läuft im <strong>Uhrzeigersinn</strong> durch den Gang. Dann liegt der Pilz-Mittelpunkt immer <strong>rechts</strong> von ihr, und der Ring, den sie durchqueren will, ist die Wand auf ihrer rechten Seite. Eine <strong>Lücke</strong> in diesem Ring erkennt Kara daran, dass rechts <strong>kein Baum</strong> steht. Dort biegt sie ab, geht durch die Lücke und läuft im nächsten Gang weiter.</p>
+  </div>
+
+  <div style="background: #eef5fc; border-left: 6px solid #2874a6; padding: 18px; margin: 18px 0;">
+    <h4 style="margin-top: 0;">Hilfe B: Drei Fälle</h4>
+    <p>Bei jedem Schleifendurchlauf unterscheidet Kara drei Fälle, in dieser Reihenfolge:</p>
+    <ol>
+      <li><strong>Ein Baum steht vorne.</strong> Der Gang macht eine Ecke.</li>
+      <li><strong>Rechts ist frei.</strong> Das ist eine Lücke im inneren Ring.</li>
+      <li><strong>Sonst:</strong> einfach ein Feld vorwärts.</li>
+    </ol>
+    <pre style="background: #ffffff; padding: 12px; overflow-x: auto;"><code>while not kara.mushroomFront():
+    if ...:      # Baum vorne? -&gt; Ecke
+        ...
+    elif ...:    # rechts frei? -&gt; Lücke
+        ...
+    else:
+        ...</code></pre>
+  </div>
+
+  <div style="background: #fff7e6; border-left: 6px solid #d99a15; padding: 18px; margin: 18px 0;">
+    <h4 style="margin-top: 0;">Hilfe C: Stolperfallen</h4>
+    <ul>
+      <li><strong>Ecke oder Lücke?</strong> Direkt nach dem Abbiegen an einer Ecke ist rechts die Zelle, aus der Kara gerade gekommen ist. Sie ist frei und sieht deshalb wie eine Lücke aus. Kara muss nach dem Abbiegen an einer Ecke <strong>sofort einen Schritt weitergehen</strong>, bevor sie wieder nach rechts schaut.</li>
+      <li><strong>Durch die Lücke:</strong> Die Lücke ist ein Feld lang. Kara muss nach dem Abbiegen zwei Felder vorwärts, bis sie im nächsten Gang steht. Dort schaut sie nach innen und muss sich wieder in Laufrichtung drehen.</li>
+      <li><strong>Der innerste Ring:</strong> Hinter seiner Lücke steht schon der Pilz. Kara darf hier nicht das zweite Feld gehen, sonst schiebt sie den Pilz. Prüfen Sie <code>mushroomFront()</code> nach dem ersten Schritt in die Lücke.</li>
+      <li>Probieren Sie in Kara langsam, wo Ihr Programm hängen bleibt. Die Fehler passieren meistens an Ecken und Lücken.</li>
+    </ul>
+  </div>
+
+  <h3>5. Testen statt raten</h3>
+  <ol>
+    <li><strong>Strategien prüfen:</strong> Lassen Sie die Rechte-Hand-Regel und die Linke-Hand-Regel in dieser Welt laufen. Was passiert? Zeichnen Sie ein, wo Kara im Kreis läuft.</li>
+    <li><strong>Lösung testen:</strong> Kara bleibt vor dem Pilz stehen, ohne gegen einen Baum zu laufen oder den Pilz zu verschieben.</li>
+    <li><strong>Eigene Welt:</strong> Bauen Sie in Kara selbst eine Welt mit <strong>acht</strong> Ringen und zwei Lücken pro Ring. Funktioniert Ihr Programm?</li>
+    <li><strong>Grenze finden:</strong> Setzen Sie in Ihrer Welt die Lücken zweier benachbarter Ringe genau hintereinander. Was passiert? Setzen Sie danach eine Lücke direkt neben eine Ringecke. Was passiert dann? Warum stehen diese beiden Bedingungen in den vereinbarten Regeln?</li>
+  </ol>
+
+  <h3>6. Zusatzaufgaben</h3>
+  <ul>
+    <li><strong>Ringe zählen:</strong> Kara soll mit einer Variablen mitzählen, wie viele Ringe sie durchquert hat. Am Ende muss der Zähler 6 sein.</li>
+    <li><strong>Gegen den Uhrzeigersinn:</strong> Schreiben Sie das Programm so um, dass Kara am Start zuerst umdreht und gegen den Uhrzeigersinn läuft. Was ändert sich in den drei Fällen?</li>
+    <li><strong>Ohne die Regel:</strong> Die Tiefensuche aus der Aufgabe „Labyrinth mit Inseln“ löst diese Welt auch, aber mit einem Vielfachen an Schritten. Wie viel länger braucht sie ungefähr? Warum?</li>
+  </ul>
+
+  <h3>7. Das geben Sie ab</h3>
+  <ul>
+    <li>Ihr kommentiertes Python-Programm.</li>
+    <li>Ihre Beobachtung zu den Handregeln aus Abschnitt 5, Punkt 1, mit kurzer Begründung.</li>
+    <li>Ihre selbst gebaute Welt mit acht Ringen (<code>.world</code>-Datei) und das Ergebnis aus Abschnitt 5, Punkt 4.</li>
+    <li>Eine kurze Erklärung: Woran erkennt Kara eine Ecke, woran eine Lücke? Warum muss sie nach einer Ecke sofort einen Schritt weitergehen?</li>
+  </ul>
+
+  <div style="background: #eef5fc; border-left: 5px solid #2874a6; padding: 16px; margin-top: 20px;">
+    <h4 style="margin-top: 0;">Selbstcheck vor der Abgabe</h4>
+    <ul>
+      <li>Kara bleibt vor dem Pilz stehen, läuft nirgends gegen einen Baum und verschiebt den Pilz nicht.</li>
+      <li>Mein Programm zählt keine festen Schritte und kennt die Karte nicht.</li>
+      <li>Ich prüfe zuerst „Baum vorne“, dann „rechts frei“, sonst gehe ich vorwärts.</li>
+      <li>Nach dem Abbiegen an einer Ecke gehe ich sofort einen Schritt weiter.</li>
+      <li>Hinter der Lücke drehe ich mich wieder in Laufrichtung, im innersten Ring gehe ich nicht ins Feld des Pilzes.</li>
+      <li>Ich kann erklären, warum die Hand an der Wand hier scheitert.</li>
+    </ul>
+  </div>
+
+</div>

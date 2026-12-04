@@ -143,6 +143,8 @@ def pruefe(ordner):
             raise KaraFehler(f"{name}: {e}")
         if not ok:
             raise KaraFehler(f"{name}: Kara steht bei ({kara.x},{kara.y}) nicht vor dem Pilz")
+        if kara.pilze != welt["pilze"]:
+            raise KaraFehler(f"{name}: Der Pilz wurde verschoben")
         aktionen.append(f"{name}: {kara.n} Aktionen")
     for name in falsche:
         # Falsche Strategien dürfen die Aufgabe nicht lösen (Absturz oder Endlosschleife zählt als gescheitert).

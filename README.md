@@ -11,6 +11,7 @@ in unterschiedlichen Schwierigkeitsstufen.
 | 2   | [Das Labyrinth](aufgaben/02_labyrinth/aufgabe.md) | ⭐⭐  | `while`, `if/elif/else`, Sensoren |
 | 3   | [Das Labyrinth mit Inseln](aufgaben/03_inseln/aufgabe.md) | ⭐⭐⭐⭐ | Funktionen, Rekursion, Markierungen |
 | 4   | [Das Tunnel-Labyrinth](aufgaben/04_tunnel/aufgabe.html) | ⭐⭐⭐⭐⭐ (Expertenaufgabe) | Rekursion, Karte im Programm, Breitensuche, Torus |
+| 5   | [Der Pilz im Zentrum](aufgaben/05_ringe/aufgabe.html) | ⭐⭐⭐ | Strukturen erkennen, Ecke/Lücke unterscheiden |
 
 ## Aufbau einer Aufgabe
 
@@ -94,3 +95,21 @@ im Moodle-Editor in der HTML-Ansicht (`<>`) eingefügt. Wird das Bild dabei nich
   Tiefensuche beim ersten Fund zurückgelegt hat, **147**. Beides wurde unabhängig per
   Breitensuche nachgerechnet.
 - Download-Link zur Welt in Moodle: `id=52930` (in `aufgabe.html` eingetragen).
+
+## Aufgabe 5 (Ringe): Besonderheiten
+
+- 27 × 27, Pilz genau in der Mitte, **6 Ringe** (Radius 1, 3, 5, 7, 9, 11), jeder Ring mit
+  **genau 2 Lücken**; alle 12 Lücken liegen an verschiedenen Positionen (an der fertigen
+  `welt.txt` nachgezählt). Kara startet im äußersten Gang auf dem Kleeblatt und schaut nach Osten.
+- Regeln beim Bau: Lücken mindestens 1 Baum von der Ringecke entfernt (sonst scheitert die
+  Spiral-Regel: 97 von 259 zufälligen Welten mit 6–9 Ringen; mit dem Abstand 200 von 200 gelöst),
+  Lücken zweier Nachbarringe nie genau hintereinander (sonst entsteht ein gerader Durchgang
+  und die Spiral-Regel scheitert, im Test bestätigt),
+  die beiden Lücken des innersten Rings liegen nicht gegenüber (sonst ließe sich der Pilz
+  durchschieben).
+- `loesung.py`: Uhrzeigersinn durch den Gang, drei Fälle (Baum vorne = Ecke → abbiegen **und**
+  einen Schritt weiter; rechts frei = Lücke → hindurch; sonst vorwärts), 856 Aktionen.
+  `loesung_dfs.py` (allgemeine Tiefensuche) löst die Welt ebenfalls, aber mit 4817 Aktionen.
+  Rechte Hand, linke Hand und Gang-Regel scheitern (`falsch_*.py`).
+- Der Prüfer verlangt jetzt für alle Aufgaben zusätzlich, dass der Pilz am Ende nicht verschoben ist.
+- Der Download-Link in `aufgabe.html` ist noch ein Platzhalter (`href="#"`).
