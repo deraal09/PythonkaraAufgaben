@@ -112,4 +112,4 @@ im Moodle-Editor in der HTML-Ansicht (`<>`) eingefügt. Wird das Bild dabei nich
   `loesung_dfs.py` (allgemeine Tiefensuche) löst die Welt ebenfalls, aber mit 4817 Aktionen.
   Rechte Hand, linke Hand und Gang-Regel scheitern (`falsch_*.py`).
 - Der Prüfer verlangt jetzt für alle Aufgaben zusätzlich, dass der Pilz am Ende nicht verschoben ist.
-- Der Download-Link in `aufgabe.html` ist noch ein Platzhalter (`href="#"`).
+- Download-Link zur Welt in Moodle: `id=52932` (in `aufgabe.html` eingetragen).
