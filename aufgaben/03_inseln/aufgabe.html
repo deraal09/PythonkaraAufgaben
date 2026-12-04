@@ -1,0 +1,146 @@
+<div style="max-width: 980px; margin: 0 auto; font-family: Arial, sans-serif; line-height: 1.6; color: #243247;">
+
+  <div style="background: #17365d; color: #ffffff; padding: 24px; border-radius: 12px; margin-bottom: 20px;">
+    <p style="margin: 0 0 6px; font-size: 14px;">PYTHON · KARA · FUNKTIONEN · REKURSION · ALGORITHMEN</p>
+    <h3 style="margin: 0 0 12px; color: #ffffff;">Raus aus dem Kreis! Finden Sie den Pilz im Labyrinth mit Inseln</h3>
+    <p style="margin: 0;">Das Labyrinth hat Schleifen und frei stehende Baumgruppen. Die Rechte-Hand-Regel aus der vorigen Aufgabe führt Kara hier nur im Kreis. Sie entwickeln einen Algorithmus, der sich merkt, wo Kara schon war.</p>
+  </div>
+
+  <div style="background: #eef5fc; border-left: 5px solid #2874a6; padding: 16px; margin-bottom: 20px;">
+    <h4 style="margin-top: 0;">Das lernen Sie</h4>
+    <ul>
+      <li>Erklären, warum eine Strategie in manchen Welten scheitert.</li>
+      <li>Besuchte Felder mit Kleeblättern markieren (Zustand merken).</li>
+      <li>Eine eigene Funktion mit Rückgabewert schreiben.</li>
+      <li>Eine Funktion sich selbst aufrufen lassen (Rekursion) und damit „Probieren und Zurückgehen“ umsetzen.</li>
+      <li>Ihr Programm mit zwei gezielt gewählten Gegenbeispielen prüfen.</li>
+    </ul>
+  </div>
+
+  <h3>1. Ihr Auftrag</h3>
+  <p>Kara steht am <strong>Eingang</strong> (oben links) auf einem <strong>Kleeblatt</strong>. Am <strong>Ausgang</strong> (unten, in einer Nische) steht ein <strong>Pilz</strong>. Kara soll den Pilz finden, ohne dass Ihr Programm die Karte kennt.</p>
+
+  <div style="text-align: center; margin: 18px 0;">
+    <img src="welt.png" alt="Das Labyrinth mit Inseln: Kara steht oben links auf einem Kleeblatt, der Pilz steht unten links in einer Nische zwischen Bäumen." style="max-width: 100%; height: auto; border: 1px solid #ccd5df; border-radius: 8px;">
+    <p style="margin: 6px 0 0; font-size: 14px; color: #5a6b80;">Abbildung 1: Die Welt <code>welt.world</code> (13 × 13 Felder). Eingang = Kleeblatt, Ausgang = Pilz.</p>
+  </div>
+
+  <h4>Teil A: Beobachten</h4>
+  <ol>
+    <li>Öffnen Sie <code>welt.world</code> in Kara und laden Sie Ihr Programm aus der Aufgabe „Das Labyrinth“ (Rechte-Hand-Regel).</li>
+    <li>Starten Sie es und beobachten Sie, was passiert. Erreicht Kara den Pilz?</li>
+    <li>Zeichnen Sie Karas Weg auf einem Ausdruck der Karte ein und erklären Sie, warum Kara nie zum Pilz kommt.</li>
+    <li>Ändert sich etwas, wenn Kara die <strong>linke</strong> Hand an die Wand legt?</li>
+  </ol>
+
+  <h4>Teil B: Lösen</h4>
+  <p>Schreiben Sie ein Programm, das Kara <strong>bis direkt vor den Pilz</strong> führt. Es ist fertig, wenn <code>kara.mushroomFront()</code> den Wert <code>True</code> liefert.</p>
+
+  <div style="background: #fff7e6; border-left: 5px solid #d99a15; padding: 16px; margin: 18px 0;">
+    <strong>Vereinbarte Regeln</strong>
+    <ul>
+      <li>Ihr Programm darf die Karte nicht „auswendig“ kennen. Festes Abzählen von Schritten ist nicht erlaubt.</li>
+      <li>Es darf nur die Sensoren von Kara benutzen: <code>treeFront()</code>, <code>mushroomFront()</code> und <code>onLeaf()</code>.</li>
+      <li>Kara darf nicht gegen einen Baum laufen.</li>
+      <li>Kara darf den Pilz nicht verschieben, sie bleibt davor stehen.</li>
+      <li>Ihr Programm muss auch in einem anderen Labyrinth mit Inseln funktionieren, solange es einen Weg zum Pilz gibt.</li>
+    </ul>
+  </div>
+
+  <h3>2. Benötigte Befehle</h3>
+  <div style="overflow-x: auto;">
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0;">
+      <thead>
+        <tr style="background: #e7edf5;">
+          <th scope="col" style="border: 1px solid #ccd5df; padding: 9px; text-align: left;">Befehl</th>
+          <th scope="col" style="border: 1px solid #ccd5df; padding: 9px; text-align: left;">Bedeutung</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="border: 1px solid #ccd5df; padding: 8px;"><code>kara.move()</code></td><td style="border: 1px solid #ccd5df; padding: 8px;">ein Feld vorwärts</td></tr>
+        <tr><td style="border: 1px solid #ccd5df; padding: 8px;"><code>kara.turnLeft()</code></td><td style="border: 1px solid #ccd5df; padding: 8px;">90° nach links drehen</td></tr>
+        <tr><td style="border: 1px solid #ccd5df; padding: 8px;"><code>kara.turnRight()</code></td><td style="border: 1px solid #ccd5df; padding: 8px;">90° nach rechts drehen</td></tr>
+        <tr><td style="border: 1px solid #ccd5df; padding: 8px;"><code>kara.treeFront()</code></td><td style="border: 1px solid #ccd5df; padding: 8px;"><code>True</code>, wenn direkt vor Kara ein Baum steht</td></tr>
+        <tr><td style="border: 1px solid #ccd5df; padding: 8px;"><code>kara.mushroomFront()</code></td><td style="border: 1px solid #ccd5df; padding: 8px;"><code>True</code>, wenn direkt vor Kara ein Pilz steht</td></tr>
+        <tr><td style="border: 1px solid #ccd5df; padding: 8px;"><code>kara.onLeaf()</code></td><td style="border: 1px solid #ccd5df; padding: 8px;"><code>True</code>, wenn Kara auf einem Kleeblatt steht</td></tr>
+        <tr><td style="border: 1px solid #ccd5df; padding: 8px;"><code>kara.putLeaf()</code></td><td style="border: 1px solid #ccd5df; padding: 8px;">Kleeblatt auf dem aktuellen Feld ablegen (nur wenn dort noch keins liegt)</td></tr>
+        <tr><td style="border: 1px solid #ccd5df; padding: 8px;"><code>kara.removeLeaf()</code></td><td style="border: 1px solid #ccd5df; padding: 8px;">Kleeblatt auf dem aktuellen Feld aufheben</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>3. Fachwissen: Warum die Hand an der Wand hier scheitert</h3>
+  <p>Die Rechte-Hand-Regel führt nur dann zum Ziel, wenn Eingang und Ausgang an <strong>derselben zusammenhängenden Wand</strong> liegen. Hier hängt der Pilz an einer <strong>Insel</strong>, also an einer Baumgruppe, die mit der Außenwand nicht verbunden ist. Kara läuft immer nur an der Wand entlang, an der sie gestartet ist, und kommt deshalb nie zur Insel.</p>
+  <p>Kara muss sich also merken, <strong>wo sie schon war</strong>. Hier übernehmen die Kleeblätter diese Aufgabe, wie die Brotkrumen bei Hänsel und Gretel: Ein Feld mit Kleeblatt gilt als besucht.</p>
+
+  <h3>4. Hilfen bei Bedarf</h3>
+  <p>Versuchen Sie es zuerst allein. Die Hilfen bauen aufeinander auf. Nehmen Sie nur so viele, wie Sie brauchen.</p>
+
+  <div style="background: #eff8f1; border-left: 6px solid #38834b; padding: 18px; margin: 18px 0;">
+    <h4 style="margin-top: 0;">Hilfe A: Kara kann nicht vorausschauen</h4>
+    <p>Es gibt keinen Sensor, der verrät, ob <strong>vor</strong> Kara ein Kleeblatt liegt. Kara muss das Nachbarfeld betreten, mit <code>onLeaf()</code> nachsehen und, falls es schon besucht ist, umdrehen (zweimal <code>turnLeft()</code>) und ein Feld zurückgehen.</p>
+  </div>
+
+  <div style="background: #eef5fc; border-left: 6px solid #2874a6; padding: 18px; margin: 18px 0;">
+    <h4 style="margin-top: 0;">Hilfe B: Probieren und Zurückgehen</h4>
+    <p>Kara probiert von jedem Feld aus <strong>alle vier Richtungen</strong>. Führt ein Weg in eine Sackgasse oder zu einem bereits besuchten Feld, geht Kara zurück und probiert die nächste Richtung. Das lässt sich elegant mit einer Funktion schreiben, die sich selbst aufruft.</p>
+    <p>Gliederung der Funktion:</p>
+    <pre style="background: #ffffff; padding: 12px; overflow-x: auto;"><code>def suche():
+    # 1. Aktuelles Feld markieren (falls dort noch kein Kleeblatt liegt)
+    # 2. Viermal wiederholen:
+    #    - Steht der Pilz vor Kara?  -&gt; True zurückgeben (fertig)
+    #    - Ist vorne kein Baum?      -&gt; ein Feld vor;
+    #        ist das Feld neu, dort suche() aufrufen;
+    #        danach zurück aufs alte Feld, Blickrichtung wie vorher
+    #    - nach links drehen
+    # 3. Nichts gefunden: False zurückgeben
+    ...
+
+suche()</code></pre>
+  </div>
+
+  <div style="background: #fff7e6; border-left: 6px solid #d99a15; padding: 18px; margin: 18px 0;">
+    <h4 style="margin-top: 0;">Hilfe C: Typische Stolperfallen</h4>
+    <ul>
+      <li>Der Eingang hat schon ein Kleeblatt. Prüfen Sie mit <code>onLeaf()</code>, bevor Sie <code>putLeaf()</code> aufrufen.</li>
+      <li>Nach dem Zurückgehen muss Kara wieder in dieselbe Richtung schauen wie vor dem Hingehen. Sonst stimmt das „viermal drehen“ nicht mehr.</li>
+      <li>Wenn der Pilz gefunden ist, darf Kara <strong>nicht</strong> zurückgehen: Jeder Aufruf der Funktion muss <code>True</code> sofort weitergeben.</li>
+      <li>Vergessen Sie nicht, <code>suche()</code> am Ende des Programms einmal aufzurufen.</li>
+    </ul>
+  </div>
+
+  <h3>5. Testen statt raten</h3>
+  <ol>
+    <li>Starten Sie Ihr Programm in <code>welt.world</code>. Kara muss vor dem Pilz stehen bleiben.</li>
+    <li>Prüfen Sie, dass Kara nirgends gegen einen Baum läuft und den Pilz nicht verschiebt.</li>
+    <li>Bauen Sie in Kara selbst ein <strong>zweites Labyrinth mit Inseln</strong>, in dem Ihre Lösung ebenfalls funktioniert.</li>
+    <li>Bauen Sie ein Labyrinth, in dem der Pilz <strong>nicht erreichbar</strong> ist (komplett von Bäumen umschlossen). Was macht Ihr Programm? Ist das sinnvoll?</li>
+  </ol>
+
+  <h3>6. Zusatzaufgaben</h3>
+  <ul>
+    <li><strong>Aufräumen:</strong> Nachdem Kara den Pilz gefunden hat, soll sie auf demselben Weg zum Eingang zurückgehen und dabei alle Kleeblätter auf diesem Weg einsammeln. Nur das Kleeblatt am Eingang bleibt liegen.</li>
+    <li><strong>Kürzester Weg?</strong> Findet Ihr Programm immer den kürzesten Weg zum Pilz? Begründen Sie Ihre Antwort anhand einer selbst gebauten Welt.</li>
+  </ul>
+
+  <h3>7. Das geben Sie ab</h3>
+  <ul>
+    <li>Ihr kommentiertes Python-Programm (Teil B).</li>
+    <li>Ihre Antworten und die Skizze von Karas Weg aus Teil A.</li>
+    <li>Die beiden selbst gebauten Welten aus Abschnitt 5 (als <code>.world</code>-Dateien) mit je zwei Sätzen zum Ergebnis.</li>
+    <li>Eine kurze Erklärung: Warum scheitert die Hand an der Wand? Wie funktioniert Ihr „Probieren und Zurückgehen“?</li>
+  </ul>
+
+  <div style="background: #eef5fc; border-left: 5px solid #2874a6; padding: 16px; margin-top: 20px;">
+    <h4 style="margin-top: 0;">Selbstcheck vor der Abgabe</h4>
+    <ul>
+      <li>Kara bleibt vor dem Pilz stehen und läuft nirgends gegen einen Baum.</li>
+      <li>Mein Programm kommt ohne Kenntnis der Karte aus und zählt keine festen Schritte.</li>
+      <li>Besuchte Felder werden markiert, das Eingangsfeld mit <code>onLeaf()</code> abgesichert.</li>
+      <li>Meine Funktion gibt <code>True</code> bzw. <code>False</code> zurück, und <code>True</code> wird sofort weitergereicht.</li>
+      <li>Nach jedem Zurückgehen schaut Kara wieder in die ursprüngliche Richtung.</li>
+      <li>Ich kann erklären, warum die Rechte-Hand-Regel hier scheitert.</li>
+    </ul>
+  </div>
+
+</div>

@@ -16,6 +16,9 @@ in unterschiedlichen Schwierigkeitsstufen.
 ```
 aufgaben/NN_name/
 ├── aufgabe.md    Beschreibung für die Lernenden (Markdown)
+├── aufgabe.html  dieselbe Aufgabe als HTML für Moodle (Quelle, Bild als welt.png verlinkt)
+├── aufgabe_moodle.html  GENERIERT: wie aufgabe.html, Bild als Base64 eingebettet
+├── welt.png      GENERIERT: nachgezeichnetes Bild der Welt für die Aufgabenbeschreibung
 ├── welt.world    Kara-Welt – wird in Kara geöffnet
 ├── welt.txt      lesbare Quelle der Welt (ASCII), aus ihr wird welt.world erzeugt
 ├── loesung*.py   Musterlösung(en), z. B. loesung_a.py für Teil A (nicht an die Lernenden weitergeben)
@@ -58,3 +61,20 @@ python3 tools/kara_werkzeug.py alle        # alle Aufgaben bauen und prüfen
 
 Er kennt nur Sensoren, `move`, `turnLeft/Right` und `putLeaf/removeLeaf` – für neue
 Aufgaben mit weiteren Befehlen muss `SimKara` ergänzt werden.
+
+## Bilder und Moodle-Fassung
+
+Die Bilder in den Aufgabentexten sind **keine Kara-Screenshots**, sondern aus `welt.txt`
+nachgezeichnet (Bäume, Kleeblatt, Pilz, Kara-Marienkäfer, Legende):
+
+```bash
+python3 tools/welt_bild.py alle          # schreibt aufgaben/*/welt.png
+python3 tools/moodle_bauen.py alle       # schreibt aufgaben/*/aufgabe_moodle.html
+```
+
+`aufgabe.html` ist die Quelle (Moodle-tauglich: nur Inline-Styles, kein `<style>`,
+`<script>` oder `<details>`, weil Moodle das beim Speichern entfernen kann). `moodle_bauen.py`
+bettet die Bilder als Base64 ein und prüft, dass die Tags sauber verschachtelt sind, jedes
+Bild einen alt-Text hat und nichts Verbotenes vorkommt. Die Datei `aufgabe_moodle.html` wird
+im Moodle-Editor in der HTML-Ansicht (`<>`) eingefügt. Wird das Bild dabei nicht
+übernommen, `welt.png` über den Bild-Button hochladen und `src` entsprechend ersetzen.

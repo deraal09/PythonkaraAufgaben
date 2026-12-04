@@ -1,0 +1,121 @@
+<div style="max-width: 980px; margin: 0 auto; font-family: Arial, sans-serif; line-height: 1.6; color: #243247;">
+
+  <div style="background: #17365d; color: #ffffff; padding: 24px; border-radius: 12px; margin-bottom: 20px;">
+    <p style="margin: 0 0 6px; font-size: 14px;">PYTHON · KARA · SCHLEIFEN · BEDINGUNGEN · SENSOREN</p>
+    <h3 style="margin: 0 0 12px; color: #ffffff;">Der Weg durchs Labyrinth: Kara findet den Ausgang</h3>
+    <p style="margin: 0;">Kara kennt das Labyrinth nicht. Sie lernt nur Schritt für Schritt, was direkt um sie herum ist. Mit einer einfachen Regel findet sie trotzdem den Weg zum Pilz.</p>
+  </div>
+
+  <div style="background: #eef5fc; border-left: 5px solid #2874a6; padding: 16px; margin-bottom: 20px;">
+    <h4 style="margin-top: 0;">Das lernen Sie</h4>
+    <ul>
+      <li>Eine <code>while</code>-Schleife mit sinnvoller Abbruchbedingung schreiben.</li>
+      <li>Mehrere Bedingungen mit <code>if</code>, <code>elif</code> und <code>else</code> in der richtigen Reihenfolge prüfen.</li>
+      <li>Die Sensoren <code>treeFront()</code>, <code>treeLeft()</code>, <code>treeRight()</code> und <code>mushroomFront()</code> einsetzen.</li>
+      <li>Eine Strategie (Rechte-Hand-Regel) in ein Programm übersetzen, das ohne Kenntnis der Karte funktioniert.</li>
+    </ul>
+  </div>
+
+  <h3>1. Ihr Auftrag</h3>
+  <p>Kara ist in ein Labyrinth geraten. Am <strong>Eingang</strong> (oben links) steht sie auf einem <strong>Kleeblatt</strong>. Am <strong>Ausgang</strong> (unten rechts) wartet ein <strong>Pilz</strong>. Die Bäume bilden die Wände. Schreiben Sie ein Python-Programm, mit dem Kara vom Kleeblatt <strong>bis direkt vor den Pilz</strong> läuft.</p>
+
+  <div style="text-align: center; margin: 18px 0;">
+    <img src="welt.png" alt="Das Labyrinth: Kara steht oben links auf einem Kleeblatt, der Pilz steht unten rechts am Ende eines Gangs." style="max-width: 100%; height: auto; border: 1px solid #ccd5df; border-radius: 8px;">
+    <p style="margin: 6px 0 0; font-size: 14px; color: #5a6b80;">Abbildung 1: Die Welt <code>welt.world</code> (11 × 11 Felder). Eingang = Kleeblatt, Ausgang = Pilz.</p>
+  </div>
+
+  <p>Das Programm ist fertig, wenn <code>kara.mushroomFront()</code> den Wert <code>True</code> liefert.</p>
+
+  <div style="background: #fff7e6; border-left: 5px solid #d99a15; padding: 16px; margin: 18px 0;">
+    <strong>Vereinbarte Regeln</strong>
+    <ul>
+      <li>Kara darf nicht gegen einen Baum laufen.</li>
+      <li>Ihr Programm darf die Karte nicht „auswendig“ kennen. Festes Abzählen wie <code>move()</code>, <code>move()</code>, <code>turnLeft()</code> … gilt nicht.</li>
+      <li>Erlaubt sind nur die Sensoren von Kara: <code>treeFront()</code>, <code>treeLeft()</code>, <code>treeRight()</code>, <code>mushroomFront()</code> und <code>onLeaf()</code>.</li>
+      <li>Ihr Programm soll auch in einem <strong>anderen Labyrinth</strong> funktionieren, solange es einen Weg vom Eingang zum Pilz gibt und alle Bäume mit dem Rand verbunden sind.</li>
+    </ul>
+  </div>
+
+  <h3>2. Benötigte Befehle</h3>
+  <div style="overflow-x: auto;">
+    <table style="width: 100%; border-collapse: collapse; margin: 14px 0;">
+      <thead>
+        <tr style="background: #e7edf5;">
+          <th scope="col" style="border: 1px solid #ccd5df; padding: 9px; text-align: left;">Befehl</th>
+          <th scope="col" style="border: 1px solid #ccd5df; padding: 9px; text-align: left;">Bedeutung</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="border: 1px solid #ccd5df; padding: 8px;"><code>kara.move()</code></td><td style="border: 1px solid #ccd5df; padding: 8px;">ein Feld vorwärts</td></tr>
+        <tr><td style="border: 1px solid #ccd5df; padding: 8px;"><code>kara.turnLeft()</code></td><td style="border: 1px solid #ccd5df; padding: 8px;">90° nach links drehen</td></tr>
+        <tr><td style="border: 1px solid #ccd5df; padding: 8px;"><code>kara.turnRight()</code></td><td style="border: 1px solid #ccd5df; padding: 8px;">90° nach rechts drehen</td></tr>
+        <tr><td style="border: 1px solid #ccd5df; padding: 8px;"><code>kara.treeFront()</code></td><td style="border: 1px solid #ccd5df; padding: 8px;"><code>True</code>, wenn direkt vor Kara ein Baum steht</td></tr>
+        <tr><td style="border: 1px solid #ccd5df; padding: 8px;"><code>kara.treeLeft()</code></td><td style="border: 1px solid #ccd5df; padding: 8px;"><code>True</code>, wenn links von Kara ein Baum steht</td></tr>
+        <tr><td style="border: 1px solid #ccd5df; padding: 8px;"><code>kara.treeRight()</code></td><td style="border: 1px solid #ccd5df; padding: 8px;"><code>True</code>, wenn rechts von Kara ein Baum steht</td></tr>
+        <tr><td style="border: 1px solid #ccd5df; padding: 8px;"><code>kara.mushroomFront()</code></td><td style="border: 1px solid #ccd5df; padding: 8px;"><code>True</code>, wenn direkt vor Kara ein Pilz steht</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>3. Fachwissen: Die Hand an der Wand</h3>
+  <p>Wie findet man aus einem Labyrinth, das man nicht kennt? Legen Sie die <strong>rechte Hand an die Wand</strong> und gehen Sie los, ohne sie loszulassen. In einem Labyrinth ohne frei stehende Wände führt Sie das irgendwann zum Ausgang, auch wenn es Umwege und Sackgassen gibt.</p>
+  <p>Für Kara bedeutet das: Sie stellt bei jedem Schritt dieselben drei Fragen <strong>in dieser Reihenfolge</strong>.</p>
+  <ol>
+    <li>Ist <strong>rechts</strong> frei? Dann nach rechts drehen und ein Feld vorwärts.</li>
+    <li>Sonst: Ist <strong>vorne</strong> frei? Dann ein Feld vorwärts.</li>
+    <li>Sonst: nach <strong>links</strong> drehen.</li>
+  </ol>
+  <p>Das Ganze wiederholt Kara, <strong>solange</strong> der Pilz nicht vor ihr steht.</p>
+
+  <h3>4. Hilfen bei Bedarf</h3>
+
+  <div style="background: #eff8f1; border-left: 6px solid #38834b; padding: 18px; margin: 18px 0;">
+    <h4 style="margin-top: 0;">Hilfe A: Gerüst des Programms</h4>
+    <pre style="background: #ffffff; padding: 12px; overflow-x: auto;"><code>while not kara.mushroomFront():
+    if ...:      # rechts frei?
+        ...
+    elif ...:    # vorne frei?
+        ...
+    else:
+        ...</code></pre>
+    <p>Ergänzen Sie die Punkte. Eine Bedingung wie „rechts frei“ schreiben Sie als <code>not kara.treeRight()</code>.</p>
+  </div>
+
+  <div style="background: #fff7e6; border-left: 6px solid #d99a15; padding: 18px; margin: 18px 0;">
+    <h4 style="margin-top: 0;">Hilfe B: Typischer Fehler</h4>
+    <p>Die Reihenfolge der Fragen ist wichtig: erst <em>rechts</em>, dann <em>vorne</em>. Wer zuerst nach vorne schaut, läuft geradeaus an Abzweigungen vorbei und kann das Labyrinth nicht mehr vollständig erkunden.</p>
+  </div>
+
+  <h3>5. Testen statt raten</h3>
+  <ol>
+    <li>Starten Sie Ihr Programm in <code>welt.world</code>. Kara muss vor dem Pilz stehen bleiben.</li>
+    <li>Beobachten Sie langsam (kleine Geschwindigkeit in Kara): Wo läuft Kara in Sackgassen hinein? Wie kommt sie wieder heraus?</li>
+    <li>Spiegeln Sie das Labyrinth in Gedanken: Würde Ihr Programm auch funktionieren, wenn der Eingang woanders läge?</li>
+  </ol>
+
+  <h3>6. Zusatzaufgaben</h3>
+  <ul>
+    <li><strong>Spurensuche:</strong> Kara soll in jeder Sackgasse, in der sie wenden muss, ein Kleeblatt ablegen (<code>kara.putLeaf()</code>).</li>
+    <li><strong>Rückweg:</strong> Nachdem Kara den Pilz erreicht hat, soll sie wieder zum Eingang zurückfinden. Woran erkennt sie den Eingang? (Daran ist das Kleeblatt gedacht.)</li>
+    <li><strong>Linke Hand:</strong> Schreiben Sie das Programm so um, dass Kara die <em>linke</em> Hand an die Wand legt. Ist der Weg kürzer oder länger?</li>
+  </ul>
+
+  <h3>7. Das geben Sie ab</h3>
+  <ul>
+    <li>Ihr kommentiertes Python-Programm.</li>
+    <li>Einen Screenshot aus Kara, auf dem Kara vor dem Pilz steht.</li>
+    <li>Eine kurze Erklärung: Welche drei Fragen stellt Kara in welcher Reihenfolge? Warum ist die Reihenfolge wichtig?</li>
+  </ul>
+
+  <div style="background: #eef5fc; border-left: 5px solid #2874a6; padding: 16px; margin-top: 20px;">
+    <h4 style="margin-top: 0;">Selbstcheck vor der Abgabe</h4>
+    <ul>
+      <li>Kara läuft nirgends gegen einen Baum und bleibt vor dem Pilz stehen.</li>
+      <li>Mein Programm zählt keine festen Schritte und kennt die Karte nicht.</li>
+      <li>Ich prüfe zuerst rechts, dann vorne, sonst drehe ich nach links.</li>
+      <li>Die Schleife endet mit <code>mushroomFront()</code>.</li>
+      <li>Ich kann meinen Code erklären.</li>
+    </ul>
+  </div>
+
+</div>
