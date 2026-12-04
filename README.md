@@ -93,5 +93,4 @@ im Moodle-Editor in der HTML-Ansicht (`<>`) eingefügt. Wird das Bild dabei nich
   dem kürzesten Weg zum Pilz. Der kürzeste Weg ist **46** Schritte lang, der Weg, den die
   Tiefensuche beim ersten Fund zurückgelegt hat, **147**. Beides wurde unabhängig per
   Breitensuche nachgerechnet.
-- Der Download-Link in `aufgabe.html` ist noch ein Platzhalter (`href="#"`); `moodle_bauen.py`
-  warnt, solange er drinsteht.
+- Download-Link zur Welt in Moodle: `id=52930` (in `aufgabe.html` eingetragen).
